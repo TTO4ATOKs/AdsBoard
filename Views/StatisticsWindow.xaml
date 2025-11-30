@@ -1,0 +1,166 @@
+<Window x:Class="Client.Views.StatisticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Статистика" WindowState="Maximized"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA"
+        FontFamily="Segoe UI">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Статистика объявлений" FontSize="28" FontWeight="Bold" 
+                  FontFamily="Segoe UI"
+                  Margin="0,0,0,30" HorizontalAlignment="Center"/>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel MaxWidth="1400" HorizontalAlignment="Center">
+                <!-- General Statistics -->
+                <Border BorderBrush="#2196F3" BorderThickness="2" CornerRadius="12"
+                       Padding="25" Margin="0,0,0,20" Background="White">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="8" Opacity="0.1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Общая статистика" FontSize="20" FontWeight="Bold" 
+                                  FontFamily="Segoe UI"
+                                  Margin="0,0,0,15"/>
+                        <TextBlock x:Name="TotalAdsText" FontSize="16" FontFamily="Segoe UI" Margin="0,8"/>
+                        <TextBlock x:Name="TotalCostText" FontSize="16" FontFamily="Segoe UI" Margin="0,8"/>
+                        <TextBlock x:Name="AverageCostText" FontSize="16" FontFamily="Segoe UI" Margin="0,8"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Charts Section -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Chart by Count -->
+                    <Border Grid.Column="0" BorderBrush="#4CAF50" BorderThickness="2" CornerRadius="12"
+                           Padding="25" Margin="0,0,10,0" Background="White">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="8" Opacity="0.1"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Распределение по категориям (количество)" 
+                                      FontSize="18" FontWeight="Bold" 
+                                      FontFamily="Segoe UI"
+                                      Margin="0,0,0,20" HorizontalAlignment="Center"/>
+                            <Grid Height="400">
+                                <Canvas x:Name="CountChartCanvas" Width="400" Height="400" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <ScrollViewer Margin="420,0,0,0" VerticalAlignment="Top" 
+                                            MaxHeight="400" VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl x:Name="CountChartLegend"/>
+                                </ScrollViewer>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Chart by Cost -->
+                    <Border Grid.Column="1" BorderBrush="#FF9800" BorderThickness="2" CornerRadius="12"
+                           Padding="25" Margin="10,0,0,0" Background="White">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="8" Opacity="0.1"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Распределение по категориям (стоимость)" 
+                                      FontSize="18" FontWeight="Bold" 
+                                      FontFamily="Segoe UI"
+                                      Margin="0,0,0,20" HorizontalAlignment="Center"/>
+                            <Grid Height="400">
+                                <Canvas x:Name="CostChartCanvas" Width="400" Height="400" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <ScrollViewer Margin="420,0,0,0" VerticalAlignment="Top" 
+                                            MaxHeight="400" VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl x:Name="CostChartLegend"/>
+                                </ScrollViewer>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Category Statistics -->
+                <Border BorderBrush="#4CAF50" BorderThickness="2" CornerRadius="12"
+                       Padding="25" Margin="0,0,0,20" Background="White">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="8" Opacity="0.1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Статистика по категориям" FontSize="20" FontWeight="Bold" 
+                                  FontFamily="Segoe UI"
+                                  Margin="0,0,0,15"/>
+                        <DataGrid x:Name="CategoryDataGrid" AutoGenerateColumns="False" 
+                                 IsReadOnly="True" HeadersVisibility="Column"
+                                 FontFamily="Segoe UI"
+                                 FontSize="14"
+                                 BorderThickness="0"
+                                 RowBackground="White"
+                                 AlternatingRowBackground="#F9F9F9">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="FontFamily" Value="Segoe UI"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="Background" Value="#F5F5F5"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                    <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="*"/>
+                                <DataGridTextColumn Header="Количество" Binding="{Binding AdCount}" Width="150"/>
+                                <DataGridTextColumn Header="Общая стоимость" Binding="{Binding TotalCost, StringFormat='{}{0:F2} BYN'}" Width="180"/>
+                                <DataGridTextColumn Header="Средняя стоимость" Binding="{Binding AverageCost, StringFormat='{}{0:F2} BYN'}" Width="180"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Cost Range Statistics -->
+                <Border BorderBrush="#FF9800" BorderThickness="2" CornerRadius="12"
+                       Padding="25" Background="White">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="8" Opacity="0.1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Статистика по диапазонам цен" FontSize="20" FontWeight="Bold" 
+                                  FontFamily="Segoe UI"
+                                  Margin="0,0,0,15"/>
+                        <DataGrid x:Name="CostRangeDataGrid" AutoGenerateColumns="False" 
+                                 IsReadOnly="True"
+                                 FontFamily="Segoe UI"
+                                 FontSize="14"
+                                 BorderThickness="0"
+                                 GridLinesVisibility="None"
+                                 HeadersVisibility="Column"
+                                 RowBackground="White"
+                                 AlternatingRowBackground="#F9F9F9">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="FontFamily" Value="Segoe UI"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="Background" Value="#F5F5F5"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                    <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Диапазон цен" Binding="{Binding Range}" Width="*"/>
+                                <DataGridTextColumn Header="Количество" Binding="{Binding AdCount}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

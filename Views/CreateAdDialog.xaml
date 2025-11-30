@@ -1,0 +1,131 @@
+<Window x:Class="Client.Views.CreateAdDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Создать новое объявление" Height="780" Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F7FA"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+    </Window.Resources>
+    
+    <Border Background="White" Margin="20" CornerRadius="12" Padding="30">
+        <Border.Effect>
+            <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="12" Opacity="0.1"/>
+        </Border.Effect>
+        <ScrollViewer>
+            <StackPanel>
+                <TextBlock Text="Создать объявление" FontSize="22" FontWeight="Bold" 
+                          FontFamily="Segoe UI"
+                          Margin="0,0,0,25" HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Название:" Margin="0,5,0,5" FontWeight="SemiBold" 
+                          FontSize="14" FontFamily="Segoe UI"/>
+                <TextBox x:Name="TitleTextBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Описание:" Margin="0,5,0,5" FontWeight="SemiBold" 
+                          FontSize="14" FontFamily="Segoe UI"/>
+                <TextBox x:Name="DescriptionTextBox" Style="{StaticResource ModernTextBoxStyle}" 
+                        TextWrapping="Wrap" AcceptsReturn="True" Height="100" 
+                        VerticalScrollBarVisibility="Auto" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Категория:" Margin="0,5,0,5" FontWeight="SemiBold" 
+                          FontSize="14" FontFamily="Segoe UI"/>
+                <ComboBox x:Name="CategoryComboBox" Style="{StaticResource ModernComboBoxStyle}" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Цена:" Margin="0,5,0,5" FontWeight="SemiBold" 
+                          FontSize="14" FontFamily="Segoe UI"/>
+                <TextBox x:Name="CostTextBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,15"/>
+
+                <!-- Photos Section -->
+                <TextBlock Text="Фотографии:" Margin="0,5,0,5" FontWeight="SemiBold" 
+                          FontSize="14" FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Content="Добавить с компьютера" Style="{StaticResource ModernButtonStyle}"
+                           Background="#9C27B0" 
+                           Click="AddPhotosButton_Click" Margin="0,0,10,0"/>
+                    <Button Content="Добавить по URL" Style="{StaticResource ModernButtonStyle}"
+                           Background="#FF9800" 
+                           Click="AddPhotoByUrlButton_Click"/>
+                </StackPanel>
+                <TextBox x:Name="PhotoUrlTextBox" Style="{StaticResource ModernTextBoxStyle}"
+                        Tag="Введите URL изображения..."
+                        Margin="0,0,0,10"
+                        Visibility="Collapsed"
+                        KeyDown="PhotoUrlTextBox_KeyDown"/>
+                
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" 
+                             Height="150" Margin="0,0,0,15">
+                    <StackPanel x:Name="PhotosPanel" Orientation="Horizontal">
+                        <!-- Photos will be added here -->
+                    </StackPanel>
+                </ScrollViewer>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Отмена" Style="{StaticResource ModernButtonStyle}"
+                           Background="#757575"
+                           Click="CancelButton_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="CreateButton" Content="Создать" Style="{StaticResource ModernButtonStyle}"
+                           Background="#4CAF50"
+                           Click="CreateButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</Window>

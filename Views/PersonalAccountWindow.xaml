@@ -1,0 +1,307 @@
+<Window x:Class="Client.Views.PersonalAccountWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        Title="Личный кабинет" WindowState="Maximized"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <!-- Card Style -->
+        <Style x:Key="AdCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="8" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- TextBox Style -->
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- TabControl Style -->
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        
+        <Style TargetType="TabItem">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Name="Border" 
+                                Background="Transparent" 
+                                BorderThickness="0,0,0,3"
+                                BorderBrush="Transparent"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" 
+                                            HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#2196F3"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="20">
+        <TabControl>
+            <!-- Profile Tab -->
+            <TabItem Header="Профиль">
+                <ScrollViewer>
+                    <Border Background="White" CornerRadius="12" Padding="40" MaxWidth="600" 
+                           HorizontalAlignment="Center" Margin="20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="12" Opacity="0.1"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Личный кабинет" FontSize="28" FontWeight="Bold" 
+                                      FontFamily="Segoe UI"
+                                      Margin="0,0,0,30" HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="Логин:" Margin="0,10,0,5" FontWeight="SemiBold" 
+                                      FontSize="14" FontFamily="Segoe UI"/>
+                            <TextBox x:Name="LoginTextBox" IsReadOnly="True" 
+                                    Style="{StaticResource ModernTextBoxStyle}"
+                                    Background="#F5F5F5" Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Имя:" Margin="0,10,0,5" FontWeight="SemiBold" 
+                                      FontSize="14" FontFamily="Segoe UI"/>
+                            <TextBox x:Name="NameTextBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Номер телефона:" Margin="0,10,0,5" FontWeight="SemiBold" 
+                                      FontSize="14" FontFamily="Segoe UI"/>
+                            <TextBox x:Name="PhoneTextBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,30"/>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Отмена" Style="{StaticResource ModernButtonStyle}"
+                                       Background="#757575"
+                                       Click="CancelButton_Click" Margin="0,0,10,0"/>
+                                <Button Content="Сохранить изменения" Style="{StaticResource ModernButtonStyle}"
+                                       Background="#4CAF50"
+                                       Click="SaveButton_Click"/>
+                            </StackPanel>
+
+                            <TextBlock x:Name="MessageText" Foreground="#4CAF50" 
+                                      Margin="0,15,0,0" HorizontalAlignment="Center" 
+                                      Visibility="Collapsed"
+                                      FontSize="14" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- My Ads Tab -->
+            <TabItem Header="Мои объявления" x:Name="MyAdsTab">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Мои опубликованные объявления" 
+                              FontSize="22" FontWeight="Bold" 
+                              FontFamily="Segoe UI"
+                              Margin="0,0,0,20"/>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" 
+                                 HorizontalScrollBarVisibility="Disabled" Padding="10">
+                        <ItemsControl x:Name="MyAdsItemsControl">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource AdCardStyle}" Width="320" Height="480" 
+                                            Tag="{Binding}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="200"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            
+                                            <!-- Photo -->
+                                            <Border Grid.Row="0" CornerRadius="12,12,0,0" ClipToBounds="True" 
+                                                   Background="#F5F5F5">
+                                                <Grid>
+                                                    <Image Stretch="UniformToFill" Width="320" Height="200">
+                                                        <Image.Source>
+                                                            <Binding Path="FirstPhoto"/>
+                                                        </Image.Source>
+                                                    </Image>
+                                                    <TextBlock Text="Нет фото" 
+                                                              HorizontalAlignment="Center" 
+                                                              VerticalAlignment="Center"
+                                                              Foreground="#9E9E9E"
+                                                              FontSize="14"
+                                                              FontFamily="Segoe UI"
+                                                              IsHitTestVisible="False">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding FirstPhoto}" Value="{x:Null}">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Border>
+                                            
+                                            <!-- Title and Category -->
+                                            <StackPanel Grid.Row="1" Margin="15,15,15,10">
+                                                <TextBlock Text="{Binding CategoryName}" 
+                                                          FontSize="12" Foreground="#757575" 
+                                                          FontFamily="Segoe UI"
+                                                          Margin="0,0,0,5"/>
+                                                <TextBlock Text="{Binding Title}" 
+                                                          FontSize="18" FontWeight="Bold" 
+                                                          FontFamily="Segoe UI"
+                                                          TextWrapping="Wrap" 
+                                                          MaxHeight="54"
+                                                          Foreground="#212121"/>
+                                            </StackPanel>
+                                            
+                                            <!-- Description -->
+                                            <TextBlock Grid.Row="2" 
+                                                      Text="{Binding Description}" 
+                                                      FontSize="14" 
+                                                      FontFamily="Segoe UI"
+                                                      Foreground="#616161"
+                                                      TextWrapping="Wrap"
+                                                      Margin="15,0,15,15"
+                                                      MaxHeight="60"
+                                                      TextTrimming="CharacterEllipsis"/>
+                                            
+                                            <!-- Price, Date and Author -->
+                                            <Border Grid.Row="3" Background="#F5F7FA" Padding="15,12">
+                                                <StackPanel>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" 
+                                                                  Text="{Binding Cost, StringFormat='{}{0:F2} BYN'}" 
+                                                                  FontSize="20" FontWeight="Bold" 
+                                                                  FontFamily="Segoe UI"
+                                                                  Foreground="#2196F3"/>
+                                                        <TextBlock Grid.Column="1" 
+                                                                  Text="{Binding PublicationDate, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                                                  FontSize="12" 
+                                                                  FontFamily="Segoe UI"
+                                                                  Foreground="#757575"
+                                                                  VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                                        <TextBlock Text="Телефон: " FontSize="12" FontFamily="Segoe UI" 
+                                                                  Foreground="#757575" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding UserPhoneNumber}" FontSize="12" FontFamily="Segoe UI" 
+                                                                  Foreground="#424242"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                            
+                                            <!-- Action Buttons -->
+                                            <StackPanel Grid.Row="4" Orientation="Horizontal" 
+                                                       HorizontalAlignment="Stretch" 
+                                                       Margin="15,10,15,15">
+                                                <Button Content="Редактировать" 
+                                                       Style="{StaticResource ModernButtonStyle}"
+                                                       Background="#2196F3"
+                                                       Click="EditAdButton_Click" 
+                                                       Tag="{Binding}"
+                                                       Margin="0,0,10,0"
+                                                       HorizontalAlignment="Stretch"
+                                                       HorizontalContentAlignment="Center"/>
+                                                <Button Content="Удалить" 
+                                                       Style="{StaticResource ModernButtonStyle}"
+                                                       Background="#F44336"
+                                                       Click="DeleteAdButton_Click" 
+                                                       Tag="{Binding}"
+                                                       HorizontalAlignment="Stretch"
+                                                       HorizontalContentAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

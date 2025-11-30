@@ -1,0 +1,285 @@
+<Window x:Class="Client.Views.AdsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Объявления - Доска объявлений" WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <!-- Card Style -->
+        <Style x:Key="AdCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#40000000" Direction="270" ShadowDepth="2" BlurRadius="8" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Button Style -->
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- TextBox Style -->
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- ComboBox Style -->
+        <Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2196F3" Padding="20">
+            <Grid>
+                <TextBlock Text="Доска объявлений" FontSize="24" FontWeight="Bold" 
+                          FontFamily="Segoe UI"
+                          Foreground="White" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="UserInfoText" Foreground="White" FontSize="15"
+                              FontFamily="Segoe UI"
+                              VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    <StackPanel Orientation="Horizontal" x:Name="NavigationButtonsPanel">
+                        <Button x:Name="AccountButton" Content="Мой аккаунт" 
+                               Style="{StaticResource ModernButtonStyle}"
+                               Background="#4CAF50"
+                               Click="AccountButton_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
+                        <Button x:Name="StatisticsButton" Content="Статистика" 
+                               Style="{StaticResource ModernButtonStyle}"
+                               Background="#FF9800"
+                               Click="StatisticsButton_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
+                        <Button x:Name="ManageUsersButton" Content="Управление пользователями" 
+                               Style="{StaticResource ModernButtonStyle}"
+                               Background="#E91E63"
+                               Click="ManageUsersButton_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
+                        <Button x:Name="ManageCategoriesButton" Content="Управление категориями" 
+                               Style="{StaticResource ModernButtonStyle}"
+                               Background="#00BCD4"
+                               Click="ManageCategoriesButton_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
+                        <Button x:Name="CreateAdButton" Content="Создать объявление" 
+                               Style="{StaticResource ModernButtonStyle}"
+                               Background="#9C27B0"
+                               Click="CreateAdButton_Click" Visibility="Collapsed"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Filters -->
+        <Border Grid.Row="1" Background="White" Padding="20" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Search -->
+                <TextBox x:Name="SearchTextBox" Grid.Column="0" 
+                        Style="{StaticResource ModernTextBoxStyle}"
+                        Margin="0,0,10,0" TextChanged="SearchTextBox_TextChanged"
+                        Tag="Поиск объявлений..."/>
+
+                <!-- Category Filter -->
+                <ComboBox x:Name="CategoryComboBox" Grid.Column="1" Width="180" 
+                         Style="{StaticResource ModernComboBoxStyle}"
+                         Margin="0,0,10,0" SelectionChanged="CategoryComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Все категории" IsSelected="True"/>
+                </ComboBox>
+
+                <!-- Price Filters -->
+                <TextBox x:Name="MinPriceTextBox" Grid.Column="2" Width="120" 
+                        Style="{StaticResource ModernTextBoxStyle}"
+                        Margin="0,0,5,0" Tag="Мин. цена" TextChanged="PriceFilter_TextChanged"/>
+                <TextBox x:Name="MaxPriceTextBox" Grid.Column="3" Width="120" 
+                        Style="{StaticResource ModernTextBoxStyle}"
+                        Margin="0,0,10,0" Tag="Макс. цена" TextChanged="PriceFilter_TextChanged"/>
+
+                <!-- Sort -->
+                <ComboBox x:Name="SortComboBox" Grid.Column="4" Width="180" 
+                         Style="{StaticResource ModernComboBoxStyle}"
+                         SelectionChanged="SortComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Дата (новые)" Tag="publicationDate,desc" IsSelected="True"/>
+                    <ComboBoxItem Content="Дата (старые)" Tag="publicationDate,asc"/>
+                    <ComboBoxItem Content="Цена (по возрастанию)" Tag="cost,asc"/>
+                    <ComboBoxItem Content="Цена (по убыванию)" Tag="cost,desc"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- Ads Cards -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="20">
+            <ItemsControl x:Name="AdsItemsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource AdCardStyle}" Width="320" Height="420" 
+                                MouseLeftButtonDown="AdCard_MouseLeftButtonDown" Cursor="Hand"
+                                Tag="{Binding}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="200"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <!-- Photo -->
+                                <Border Grid.Row="0" CornerRadius="12,12,0,0" ClipToBounds="True" 
+                                       Background="#F5F5F5">
+                                    <Grid>
+                                        <Image Stretch="UniformToFill" Width="320" Height="200">
+                                            <Image.Source>
+                                                <Binding Path="FirstPhoto"/>
+                                            </Image.Source>
+                                        </Image>
+                                        <TextBlock Text="Нет фото" 
+                                                  HorizontalAlignment="Center" 
+                                                  VerticalAlignment="Center"
+                                                  Foreground="#9E9E9E"
+                                                  FontSize="14"
+                                                  IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding FirstPhoto}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                                
+                                <!-- Title and Category -->
+                                <StackPanel Grid.Row="1" Margin="15,15,15,10">
+                                    <TextBlock Text="{Binding CategoryName}" 
+                                              FontSize="12" Foreground="#757575" 
+                                              FontFamily="Segoe UI"
+                                              Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding Title}" 
+                                              FontSize="18" FontWeight="Bold" 
+                                              FontFamily="Segoe UI"
+                                              TextWrapping="Wrap" 
+                                              MaxHeight="54"
+                                              Foreground="#212121"/>
+                                </StackPanel>
+                                
+                                <!-- Description -->
+                                <TextBlock Grid.Row="2" 
+                                          Text="{Binding Description}" 
+                                          FontSize="14" 
+                                          FontFamily="Segoe UI"
+                                          Foreground="#616161"
+                                          TextWrapping="Wrap"
+                                          Margin="15,0,15,15"
+                                          MaxHeight="60"
+                                          TextTrimming="CharacterEllipsis"/>
+                                
+                                <!-- Price, Date and Author -->
+                                <Border Grid.Row="3" Background="#F5F7FA" 
+                                       CornerRadius="0,0,12,12" Padding="15,12">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" 
+                                                      Text="{Binding Cost, StringFormat='{}{0:F2} BYN'}" 
+                                                      FontSize="20" FontWeight="Bold" 
+                                                      FontFamily="Segoe UI"
+                                                      Foreground="#2196F3"/>
+                                            <TextBlock Grid.Column="1" 
+                                                      Text="{Binding PublicationDate, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                                      FontSize="12" 
+                                                      FontFamily="Segoe UI"
+                                                      Foreground="#757575"
+                                                      VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                            <TextBlock Text="Автор: " FontSize="12" FontFamily="Segoe UI" 
+                                                      Foreground="#757575" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding UserName}" FontSize="12" FontFamily="Segoe UI" 
+                                                      Foreground="#424242"/>
+                                            <TextBlock Text=" | " FontSize="12" FontFamily="Segoe UI" 
+                                                      Foreground="#757575" Margin="5,0,5,0"/>
+                                            <TextBlock Text="{Binding UserPhoneNumber}" FontSize="12" FontFamily="Segoe UI" 
+                                                      Foreground="#424242"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>
